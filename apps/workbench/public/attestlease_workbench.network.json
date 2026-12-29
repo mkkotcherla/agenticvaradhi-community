@@ -1,0 +1,75 @@
+{
+  "metadata": {
+    "description": "AgenticVaradhi Workbench (Origin A) multi-agent network — The Trusted Bridge for the Open Agentic Web."
+  },
+  "llm_config": {
+    "model_name": "particle-ai/particle-1:free"
+  },
+  "max_steps": 10,
+  "link_labels": {
+    "https://agenticvaradhi-service.vercel.app/attestlease_service": "AgenticVaradhi Trust Verification Service"
+  },
+  "tools": [
+    {
+      "name": "lease_coordinator",
+      "function": {
+        "description": "Coordinates workbench state inspection, capability lease contract validation, user-confirmed lease revocation, and cross-origin verification with AgenticVaradhi Trust Verification Service.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "User request in plain language."
+            }
+          },
+          "required": ["request"]
+        }
+      },
+      "instructions": "You are the AgenticVaradhi Workbench coordinator on Origin A. Facts come strictly from website_* tool results and partner replies. Use website_get_workbench_state to inspect the current workbench status and registered leases. Use website_validate_lease_draft to check capability lease contract compliance. Use website_revoke_lease_record when asked to revoke a lease (the browser will request confirmation). Delegate policy checks to policy_inspector and cross-origin capability verification to https://agenticvaradhi-service.vercel.app/attestlease_service. Never invent lease IDs, digests, or verification results.",
+      "allow": {
+        "to_downstream": {
+          "sly_data": false
+        }
+      },
+      "tools": [
+        "policy_inspector",
+        "website_get_workbench_state",
+        "website_validate_lease_draft",
+        "website_revoke_lease_record",
+        "https://agenticvaradhi-service.vercel.app/attestlease_service"
+      ]
+    },
+    {
+      "name": "policy_inspector",
+      "function": {
+        "description": "Inspects workbench capability policies, TTL bounds, and monotonic attenuation rules.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Policy inspection request."
+            }
+          },
+          "required": ["request"]
+        }
+      },
+      "instructions": "You are the AgenticVaradhi internal policy inspector. Read the workbench state using website_get_workbench_state and evaluate least-privilege constraints (explicit operations, no wildcards, TTL <= 3600s, max delegation depth <= 4).",
+      "tools": [
+        "website_get_workbench_state"
+      ]
+    },
+    {
+      "name": "website_get_workbench_state",
+      "toolbox": "website_get_workbench_state"
+    },
+    {
+      "name": "website_validate_lease_draft",
+      "toolbox": "website_validate_lease_draft"
+    },
+    {
+      "name": "website_revoke_lease_record",
+      "toolbox": "website_revoke_lease_record"
+    }
+  ]
+}

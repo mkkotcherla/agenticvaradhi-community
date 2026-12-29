@@ -1,0 +1,42 @@
+{
+  "brand": "AgenticVaradhi Service Agent",
+  "networks": [
+    {
+      "name": "attestlease_service",
+      "front_man": "service_verifier",
+      "hocon": "./attestlease_service.network.json",
+      "description": "Independent second-origin AgenticVaradhi resource verifier exposing protected capabilities through an origin-checked action bridge.",
+      "tags": [
+        "capability-verifier",
+        "replay-guard",
+        "cross-origin-bridge"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Leaf resource verifier; shares read-only verification actions with https://agenticvaradhi.vercel.app and https://agenticvaradhi-partner.vercel.app via bridge/action-bridge.html."
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_service_capabilities",
+      "verify_lease_envelope"
+    ]
+  }
+}

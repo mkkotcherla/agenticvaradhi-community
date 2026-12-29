@@ -1,0 +1,17 @@
+{
+  "name": "AgenticVaradhi — Universal Context-Aware Agentic Development & Intelligence Platform",
+  "short_name": "AgenticVaradhi",
+  "description": "Build Anywhere. Connect Everything. Execute with Context and Trust.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

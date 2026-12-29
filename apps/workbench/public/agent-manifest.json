@@ -1,0 +1,46 @@
+{
+  "brand": "AgenticVaradhi Workbench",
+  "networks": [
+    {
+      "name": "attestlease_workbench",
+      "front_man": "lease_coordinator",
+      "hocon": "./attestlease_workbench.network.json",
+      "description": "AgenticVaradhi Origin A coordinator — The Trusted Bridge for the Open Agentic Web, connecting independent agents with capability leases, policy enforcement, and cross-origin verification.",
+      "tags": [
+        "capability-trust",
+        "delegation",
+        "replay-protection",
+        "revocation"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://agenticvaradhi-service.vercel.app",
+    "https://agenticvaradhi-partner.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Permits only the configured AgenticVaradhi Trust Verification Service origin after explicit user consent."
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "get_workbench_state",
+      "validate_lease_draft",
+      "revoke_lease_record"
+    ]
+  }
+}

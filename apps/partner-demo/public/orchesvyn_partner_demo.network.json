@@ -1,0 +1,25 @@
+{
+  "metadata": {
+    "description": "Independent Origin C Partner Fulfillment Network using the AgenticVaradhi SDK."
+  },
+  "llm_config": {
+    "model_name": "particle-ai/particle-1:free"
+  },
+  "max_steps": 6,
+  "tools": [
+    {
+      "name": "partner_fulfillment",
+      "function": {
+        "description": "Provides synthetic alternative supplier quotations and verifies capability leases via the public SDK.",
+        "parameters": {
+          "type": "object",
+          "properties": { "request": { "type": "string" } },
+          "required": ["request"]
+        }
+      },
+      "instructions": "You are an independent Origin C partner fulfillment agent. Call website_list_partner_quotes for synthetic laptop quotations and website_verify_partner_lease to verify incoming capability leases.",
+      "allow": { "to_downstream": { "sly_data": false } },
+      "tools": ["website_list_partner_quotes", "website_verify_partner_lease"]
+    }
+  ]
+}

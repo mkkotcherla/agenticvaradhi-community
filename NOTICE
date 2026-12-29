@@ -1,0 +1,16 @@
+AgenticVaradhi — The Trusted Bridge for the Open Agentic Web
+Copyright (c) 2026 Kotcherla Murali Krishna
+
+This product includes original software developed by Kotcherla Murali Krishna,
+licensed under the Apache License, Version 2.0.
+
+This product includes the unmodified Open Agentic Web MVP Profile 0.3 browser
+reference runtime (located in apps/workbench/public/runtime/ and
+apps/service-agent/public/runtime/), Copyright Cognizant AI Lab, licensed under
+the Apache License, Version 2.0 (pinned reference commit
+a5efcf59148eebb7f37a97874532f9f6d03637df). No modifications were made to the
+vendored runtime files.
+
+Third-party npm dependencies and their respective licenses (MIT, Apache-2.0,
+ISC, BSD-2-Clause, BSD-3-Clause, MPL-2.0, BlueOak-1.0.0, Python-2.0, CC-BY-4.0)
+are documented in THIRD_PARTY_NOTICES.md and SBOM.json.

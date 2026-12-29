@@ -1,0 +1,34 @@
+{
+  "brand": "AgenticVaradhi Independent Partner Demo (Origin C)",
+  "networks": [
+    {
+      "name": "orchesvyn_partner_demo",
+      "front_man": "partner_fulfillment",
+      "hocon": "./orchesvyn_partner_demo.network.json",
+      "description": "Independent third-origin agentic website built strictly with the AgenticVaradhi Trust SDK for cross-origin lease verification, Trust Passports, replay protection, and alternative-service recovery.",
+      "tags": ["sdk-integration", "alternative-supplier", "capability-verification"]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Independent third-origin fulfillment partner; verifies capability leases using the public SDK."
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": ["list_partner_quotes", "verify_partner_lease"]
+  }
+}

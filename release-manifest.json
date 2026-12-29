@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "agenticvaradhi.release-manifest/v1",
+  "product": "AgenticVaradhi",
+  "tagline": "Build Anywhere. Connect Everything. Execute with Context and Trust.",
+  "release": "v0.1.0-rc.2",
+  "releasedAt": "2026-12-28T16:50:00Z",
+  "license": "Apache-2.0",
+  "protocol": {
+    "specification": "Cognizant Open Agentic Web MVP Profile 0.3",
+    "pinnedCommit": "a5efcf59148eebb7f37a97874532f9f6d03637df"
+  },
+  "applications": [
+    { "name": "apps/workbench", "role": "Origin A · Authority & Coordinator", "port": 4173 },
+    { "name": "apps/service-agent", "role": "Origin B · Trust Verification Service", "port": 4174 },
+    { "name": "apps/partner-demo", "role": "Origin C · Partner Fulfillment Network", "port": 4175 },
+    { "name": "apps/docs-site", "role": "Static Developer Documentation", "port": 4176 }
+  ],
+  "nodeRegistry": {
+    "total": 43,
+    "executable": 36,
+    "planned": 7
+  },
+  "industryPacks": {
+    "total": 20,
+    "functionalE2e": 3,
+    "templateOnly": 17
+  },
+  "verification": {
+    "vitestPassed": 69,
+    "examplesPassed": 18,
+    "productionAuditVulnerabilities": 0,
+    "secretsDetected": 0,
+    "officialScriptedConformance": "PASS (Origin A & Origin B)",
+    "officialLiveP2": "PARTIAL (upstream OpenRouter google/gemma-4-31b-it:free HTTP 429)"
+  }
+}

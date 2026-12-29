@@ -1,0 +1,66 @@
+{
+  "metadata": {
+    "description": "AgenticVaradhi Trust Verification Service (Origin B) — Independent capability verifier and protected resource desk."
+  },
+  "llm_config": {
+    "model_name": "particle-ai/particle-1:free"
+  },
+  "max_steps": 8,
+  "tools": [
+    {
+      "name": "service_verifier",
+      "function": {
+        "description": "Verifies capability lease envelopes, checks single-use nonces, and reports protected service capabilities on Origin B.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Verification or capability query."
+            }
+          },
+          "required": ["request"]
+        }
+      },
+      "instructions": "You are the AgenticVaradhi Trust Verification Service verifier on Origin B. Call website_get_service_capabilities to list protected capabilities and website_verify_lease_envelope to verify a leaseId, nonce, and expiresAt timestamp. Delegate resource boundary checks to resource_guard. Never invent verification verdicts.",
+      "allow": {
+        "to_downstream": {
+          "sly_data": false
+        }
+      },
+      "tools": [
+        "resource_guard",
+        "website_get_service_capabilities",
+        "website_verify_lease_envelope"
+      ]
+    },
+    {
+      "name": "resource_guard",
+      "function": {
+        "description": "Checks capability catalog and resource access constraints on Origin B.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Resource guard query."
+            }
+          },
+          "required": ["request"]
+        }
+      },
+      "instructions": "You are the internal resource guard on Origin B. Inspect capabilities using website_get_service_capabilities and report strict fail-closed rules.",
+      "tools": [
+        "website_get_service_capabilities"
+      ]
+    },
+    {
+      "name": "website_get_service_capabilities",
+      "toolbox": "website_get_service_capabilities"
+    },
+    {
+      "name": "website_verify_lease_envelope",
+      "toolbox": "website_verify_lease_envelope"
+    }
+  ]
+}

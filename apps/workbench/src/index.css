@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@source "../../../packages/ui/src";
+
+:root {
+  color-scheme: light;
+  --av-surface-primary: #FFFFFF;
+  --av-bg-app: #F8FAFC;
+  --av-surface-secondary: #F1F5F9;
+  --av-border: #E2E8F0;
+  --av-text-primary: #0F172A;
+  --av-text-secondary: #64748B;
+  --av-action-primary: #2563EB;
+  --av-success: #15803D;
+  --av-warning: #B45309;
+  --av-error: #B91C1C;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+  background-color: var(--av-bg-app);
+  color: var(--av-text-primary);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Accessible focus indicators (WCAG 2.2 AA) */
+:focus-visible {
+  outline: 2px solid #2563EB;
+  outline-offset: 2px;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Keep upstream reference runtime legible inside white shell without modifying vendored files */
+#agent-app {
+  color-scheme: light;
+  max-width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 767px) {
+  #agent-app .ns-app,
+  #agent-app .ns-shell,
+  #agent-app [class*="ns-grid"],
+  #agent-app > div {
+    grid-template-columns: minmax(0, 1fr) !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  #agent-app .ns-split,
+  #agent-app .ns-resizer {
+    display: none !important;
+  }
+
+  #agent-app .ns-main,
+  #agent-app .ns-agents,
+  #agent-app .ns-dev {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  #agent-app .ns-inputbar input {
+    flex: 1 1 120px !important;
+    min-width: 0 !important;
+  }
+}
